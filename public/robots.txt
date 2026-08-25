@@ -1,0 +1,5 @@
+# https://travellerstribe.com
+User-agent: *
+Allow: /
+
+Sitemap: https://travellerstribe.com/sitemap.xml

@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+/* ==========================================================================
+   THE TRAVELLERS TRIBE — DESIGN SYSTEM
+
+   The palette is pulled straight from the hero footage: a drone above a sea
+   of cloud at sunrise. Warm paper, sun-gold, clay, and the cool lilac the sky
+   turns just above the horizon. Ink is warm too — a neutral grey against
+   these creams reads as dirty.
+
+   Light only. There is no `.dark` block and no theme toggle: the photography
+   is warm and high-key, and inverting it produced mud rather than a second
+   look worth maintaining.
+
+   RULE: every colour a component uses comes from a token below. A hardcoded
+   `bg-white/40` drifts the moment the paper stops being pure white — and it
+   is not.
+   ========================================================================== */
+
+@theme inline {
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-heading: var(--font-sans);
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+
+    /* shadcn surface contract */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* Brand — sun through cloud, warm end first */
+    --color-sun-100: var(--sun-100);
+    --color-sun-200: var(--sun-200);
+    --color-sun-300: var(--sun-300);
+    --color-sun-400: var(--sun-400);
+    --color-sun-500: var(--sun-500);
+    --color-clay-400: var(--clay-400);
+    --color-clay-500: var(--clay-500);
+    --color-clay-600: var(--clay-600);
+    --color-sky-300: var(--sky-300);
+    --color-sky-500: var(--sky-500);
+    --color-moss-500: var(--moss-500);
+
+    /* Paper stack. `paper` is the page; `sand` and `shell` are the bands that
+       break it up without ever going grey. */
+    --color-curtain: var(--curtain);
+    --color-paper: var(--paper);
+    --color-sand: var(--sand);
+    --color-shell: var(--shell);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-ink-faint: var(--ink-faint);
+
+    /* Theme-aware neutrals, so nothing ever needs a raw white/black alpha */
+    --color-elevate: var(--elevate-1);
+    --color-elevate-strong: var(--elevate-2);
+    --color-field: var(--field-bg);
+    --color-hairline: var(--glass-border);
+
+    --radius-sm: calc(var(--radius) * 0.5);
+    --radius-md: calc(var(--radius) * 0.75);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.5);
+    --radius-2xl: calc(var(--radius) * 2);
+    --radius-3xl: calc(var(--radius) * 3);
+    --radius-4xl: calc(var(--radius) * 4);
+
+    /* One easing vocabulary, so CSS transitions and Motion springs agree */
+    --ease-out-expo: linear(
+        0, 0.2794 3.06%, 0.5107 6.31%, 0.6893 9.75%, 0.8259 13.48%,
+        0.9245 17.5%, 0.9613 20.06%, 0.9852 22.81%, 1.0006 25.94%,
+        1.0083 29.45%, 1.0093 33.15%, 1.0058 40.17%, 1.0004 55.05%, 1
+    );
+    --ease-drift: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+    --radius: 0.75rem;
+
+    /* The intro curtain. Pure black, and the only pure black on the site —
+       it is a cinema screen, not a surface, and every warm neutral below
+       would read as grey the moment it sat next to one. */
+    --curtain: oklch(0 0 0);
+
+    /* Warm paper. Cards go pure white and read as lifted off it. */
+    --paper: oklch(0.982 0.008 84);
+    --sand: oklch(0.955 0.016 78);
+    --shell: oklch(0.926 0.021 74);
+
+    /* Warm ink — a neutral grey next to these creams looks like newsprint. */
+    --ink: oklch(0.245 0.016 62);
+    --ink-soft: oklch(0.505 0.017 62);
+    --ink-faint: oklch(0.655 0.015 62);
+
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: oklch(1 0 0);
+    --card-foreground: var(--ink);
+    --popover: oklch(1 0 0);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: oklch(0.985 0.006 84);
+    --secondary: var(--sand);
+    --secondary-foreground: var(--ink);
+    --muted: var(--sand);
+    --muted-foreground: var(--ink-soft);
+    --accent: var(--clay-500);
+    --accent-foreground: oklch(0.99 0.004 84);
+    --destructive: oklch(0.577 0.222 27);
+    --border: oklch(0.895 0.016 74);
+    --input: oklch(0.895 0.016 74);
+    --ring: var(--clay-500);
+
+    /* The sun itself, from the corona out to the low horizon band. */
+    --sun-100: oklch(0.965 0.033 88);
+    --sun-200: oklch(0.925 0.068 88);
+    --sun-300: oklch(0.876 0.108 86);
+    --sun-400: oklch(0.822 0.142 82);
+    --sun-500: oklch(0.768 0.152 74);
+
+    /* Clay — the interactive colour. Dark enough to carry white text. */
+    --clay-400: oklch(0.688 0.132 47);
+    --clay-500: oklch(0.598 0.145 42);
+    --clay-600: oklch(0.502 0.128 40);
+
+    /* The cool half of the frame: sky above the cloud line. */
+    --sky-300: oklch(0.855 0.036 248);
+    --sky-500: oklch(0.652 0.062 246);
+    --moss-500: oklch(0.548 0.058 152);
+
+    /* Frosted paper, not frosted glass. */
+    --glass-bg: oklch(0.99 0.008 84 / 0.72);
+    /* Used where backdrop-filter is switched off (see COMPOSITING BUDGET).
+       More opaque, because with no blur behind it the frost has nothing to
+       separate it from the page. */
+    --glass-bg-flat: oklch(0.985 0.008 84 / 0.95);
+    --glass-border: oklch(0.35 0.02 62 / 0.12);
+    --glass-highlight: oklch(1 0 0 / 0.7);
+
+    --elevate-1: oklch(0.35 0.02 62 / 0.045);
+    --elevate-2: oklch(0.35 0.02 62 / 0.085);
+    --field-bg: oklch(1 0 0 / 0.7);
+
+    /* Shadows are warm brown, never black — black on cream reads as grime. */
+    --shadow-tint: oklch(0.42 0.05 58 / 0.09);
+    --shadow-tint-strong: oklch(0.36 0.06 52 / 0.16);
+
+    /* Laid over a photograph inside `cutout-word` so letterforms hold their
+       contrast whatever the picture behind them happens to be doing. */
+    --cutout-veil: oklch(0.245 0.016 62 / 0.42);
+
+    --grain-alpha: 0.028;
+    --glare-ink: oklch(1 0 0 / 0.8);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        @apply font-sans;
+        scroll-behavior: smooth;
+        /* Anchor targets clear the fixed header */
+        scroll-padding-top: 6rem;
+        -webkit-text-size-adjust: 100%;
+        color-scheme: light;
+    }
+
+    /* Set by the blocking script in index.html, only when the intro is
+       actually going to run. Without it the browser paints the cream page
+       background before React mounts, and the curtain arrives as a flash. */
+    html.intro,
+    html.intro body {
+        background: var(--curtain);
+    }
+
+    body {
+        @apply antialiased bg-background text-foreground;
+        /* `clip`, not `hidden`: `hidden` on body makes it a scroll container
+           and breaks position:sticky in every section below. */
+        overflow-x: clip;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4 {
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--clay-500);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+
+    ::selection {
+        background: var(--sun-300);
+        color: var(--ink);
+    }
+
+    @supports (scrollbar-color: auto) {
+        html {
+            scrollbar-color: var(--shell) transparent;
+            scrollbar-width: thin;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* ==========================================================================
+   UTILITIES  (Tailwind v4 uses @utility, not @layer utilities)
+   ========================================================================== */
+
+/** Display face. 400 only — Instrument Serif ships one weight, by design. */
+@utility font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 0.94;
+}
+
+/** The small tracked-out mono labels that caption everything on this site. */
+@utility label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+@utility frost {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        inset 0 1px 0 0 var(--glass-highlight),
+        0 1px 2px var(--shadow-tint),
+        0 10px 30px -12px var(--shadow-tint);
+}
+
+@utility hairline {
+    border: 1px solid var(--glass-border);
+}
+
+@utility lift {
+    box-shadow:
+        0 1px 2px var(--shadow-tint),
+        0 18px 44px -20px var(--shadow-tint-strong);
+}
+
+@utility perspective-near {
+    perspective: 900px;
+}
+
+@utility preserve-3d {
+    transform-style: preserve-3d;
+}
+
+/**
+ * Film grain. Large photographs on a cream ground band badly on 8-bit
+ * displays; a couple of percent of noise breaks it up.
+ */
+@utility grain {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        opacity: var(--grain-alpha);
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+}
+
+/**
+ * A word with a photograph showing through it.
+ *
+ * `inline-block` is load-bearing: `background-clip: text` paints the
+ * background of the box it is set on, so the box has to hug the letterforms.
+ * On a block-level parent the photograph is scaled to the full content width
+ * and the letters end up sampling one nearly flat patch of it.
+ *
+ * The transparent fill lives inside `@supports` so that a browser without
+ * `background-clip: text` renders a solid clay word rather than nothing.
+ */
+@utility cutout-word {
+    display: inline-block;
+    /* Overridable, because the fallback has to suit the ground the word sits
+       on — clay on the black intro curtain is as good as invisible. */
+    color: var(--cutout-fallback, var(--clay-500));
+    background-size: cover;
+    background-position: center 42%;
+    background-repeat: no-repeat;
+
+    @supports (background-clip: text) or (-webkit-background-clip: text) {
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Forced colours throw the photograph away and would leave transparent
+       text on a transparent background — i.e. nothing at all. */
+    @media (forced-colors: active) {
+        background-image: none;
+        color: CanvasText;
+    }
+}
+
+@utility bg-elevate {
+    background-color: var(--elevate-1);
+}
+
+@utility bg-elevate-strong {
+    background-color: var(--elevate-2);
+}
+
+@utility bg-field {
+    background-color: var(--field-bg);
+}
+
+/* -------------------------------------------------------------- KEYFRAMES */
+
+@keyframes tribe-sink {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(6px); }
+}
+
+@utility animate-sink {
+    animation: tribe-sink 2.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   COMPOSITING BUDGET — touch devices
+
+   Everything switched off below is decoration that cannot fire without a
+   cursor, but whose cost is paid on every scroll frame regardless: a
+   backdrop-filter is re-sampled against whatever sits behind it, and a
+   blend-mode layer cannot be composited alone so it is re-rasterised. iOS
+   Safari is where that bill lands. The frost is swapped for an opaque token
+   rather than dropped, so nothing loses its surface.
+
+   Deliberately unlayered, so these win over the `@utility` output above.
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse) {
+    .frost {
+        background: var(--glass-bg-flat);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    /* Written out rather than as a `pointer-coarse:` variant — this Tailwind
+       build has no such variant and the classes would compile to nothing. */
+    .backdrop-blur-2xl,
+    .backdrop-blur-xl {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background-color: var(--glass-bg-flat);
+    }
+
+    /* Noise at phone pixel density is invisible, and it is the reason every
+       section wrapping it needs its own compositing pass. */
+    .grain::after {
+        display: none;
+    }
+}

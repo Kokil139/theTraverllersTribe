@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbf8f3" />
+    <meta name="color-scheme" content="light" />
+
+    <!--
+      The intro curtain is black and React paints it a beat after the document
+      does. Without this the reader gets a flash of the cream page background
+      first — so the decision is made here, before first paint, from the same
+      sessionStorage key <Preloader> reads. It removes the class on its way
+      out; the `catch` errs towards showing it, matching the component.
+    -->
+    <script>
+        (function () {
+            try {
+                if (
+                    sessionStorage.getItem('tribe-intro') !== 'seen' &&
+                    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ) {
+                    document.documentElement.classList.add('intro');
+                }
+            } catch (e) {
+                document.documentElement.classList.add('intro');
+            }
+        })();
+    </script>
+
+    <!--
+      TODO before launch: the domain below is a placeholder. Every canonical,
+      Open Graph and structured-data URL on this page points at it, as do
+      public/robots.txt and public/sitemap.xml. Change them together.
+    -->
+
+    <!-- Primary -->
+    <title>The Travellers Tribe — Small-Group Journeys &amp; Guided Adventure Travel</title>
+    <meta name="description" content="Small-group journeys to the Dolomites, Nepal, Morocco, Switzerland, Portugal and the Rockies. Sixteen travellers at most, a guide who lives where you are walking, and time built in for the unplanned." />
+    <link rel="canonical" href="https://travellerstribe.com/" />
+    <meta name="author" content="The Travellers Tribe" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!--
+      The hero poster, fetched at the same priority as a stylesheet. It is the
+      LCP element on every first visit: the video behind it takes a moment to
+      decode a first frame, and on reduced motion the video is never requested
+      at all, so the poster is the whole hero.
+    -->
+    <link rel="preload" as="image" href="/media/hero-poster-1600.webp" fetchpriority="high"
+          media="(prefers-reduced-motion: no-preference)" />
+    <link rel="preload" as="image" href="/media/hero-still-1600.webp" fetchpriority="high"
+          media="(prefers-reduced-motion: reduce)" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Travellers Tribe" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:url" content="https://travellerstribe.com/" />
+    <meta property="og:title" content="The Travellers Tribe — Small-Group Journeys" />
+    <meta property="og:description" content="Sixteen travellers at most, a guide who lives where you are walking, and enough unscheduled hours that something unplanned can happen to you." />
+    <meta property="og:image" content="https://travellerstribe.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sunrise seen from above a sea of cloud." />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Travellers Tribe — Small-Group Journeys" />
+    <meta name="twitter:description" content="Sixteen travellers at most, a guide who lives where you are walking, and enough unscheduled hours that something unplanned can happen to you." />
+    <meta name="twitter:image" content="https://travellerstribe.com/og-image.png" />
+
+    <!--
+      Organisation and site identity. Kept in the document head rather than
+      injected at runtime, so it is present for crawlers that do not run
+      JavaScript.
+
+      NOTE: the trips listed below mirror the JOURNEYS array in
+      src/lib/site.js. No price is quoted anywhere, deliberately — quoting a
+      figure to search engines that you do not honour is worse than quoting
+      none. Add `offers` here only alongside real, published prices.
+    -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TravelAgency",
+          "@id": "https://travellerstribe.com/#organization",
+          "name": "The Travellers Tribe",
+          "url": "https://travellerstribe.com/",
+          "logo": "https://travellerstribe.com/favicon.svg",
+          "image": "https://travellerstribe.com/og-image.png",
+          "description": "Small-group guided journeys, capped at sixteen travellers, led with a local specialist in each region.",
+          "email": "hello@travellerstribe.com",
+          "areaServed": { "@type": "Place", "name": "Worldwide" },
+          "knowsAbout": [
+            "Small group travel",
+            "Guided trekking",
+            "Slow travel",
+            "Adventure travel"
+          ],
+          "makesOffer": [
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "The High Passes", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Annapurna, Nepal" } } },
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "Slow Amalfi", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Amalfi Coast, Italy" } } },
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "Sand & Silence", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Erg Chigaga, Morocco" } } },
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "The Northern Line", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Swiss Alps, Switzerland" } } },
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "Wild Atlantic", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Atlantic coast, Portugal" } } },
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "Lakes & Larch", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Canadian Rockies, Canada" } } }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://travellerstribe.com/#website",
+          "url": "https://travellerstribe.com/",
+          "name": "The Travellers Tribe",
+          "publisher": { "@id": "https://travellerstribe.com/#organization" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+
+    <!--
+      FAQPage schema. GENERATED — do not edit by hand.
+      Source of truth is the FAQS array in src/lib/site.js.
+      Regenerate with `npm run faq-schema` (also runs in `prebuild`).
+    -->
+    <!-- FAQ_SCHEMA:START -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://travellerstribe.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How big is a group?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sixteen travellers at the absolute most, and usually twelve. Past that a group stops eating at one table, stops fitting in one boat, and stops being a group — it becomes a tour. The limit is the product, not a constraint on it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I come on my own?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About half of every group does, which means solo travellers are the norm rather than the exception you have to be brave about. There is no single supplement on shared rooms; if you would rather have your own, that is a straightforward add-on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fit do I need to be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every journey carries a plainly stated daily distance and ascent, and we would rather talk you out of one than have you dread day four. Walking journeys average five to seven hours on foot; the slow routes rarely pass three."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is actually included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Accommodation, ground transport, your guide, permits and entry fees, and the meals listed on the journey page. Flights are not — you book those yourself so you keep the airline, the routing and the miles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a journey is cancelled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If we cancel — too few travellers, or conditions that make the route unsafe — you choose between a full refund and a transfer to any other departure. If you cancel, the sliding scale is set out in the booking terms before you pay anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who leads the trips?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One of our own guides, plus a local specialist in each region who lives there year-round. The second half of that pairing is why the days rarely go the way the itinerary predicted, and why they are usually better."
+          }
+        }
+      ]
+    }
+    </script>
+    <!-- FAQ_SCHEMA:END -->
+</head>
+<body>
+<div id="root"></div>
+<noscript>
+    <div style="max-width:40rem;margin:4rem auto;padding:0 1.5rem;font-family:system-ui,sans-serif;">
+        <h1>The Travellers Tribe</h1>
+        <p>Small-group journeys to the places that change you — sixteen travellers at most, led with a local guide in each region. This site needs JavaScript enabled; you can also reach us directly at <a href="mailto:hello@travellerstribe.com">hello@travellerstribe.com</a>.</p>
+    </div>
+</noscript>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
